@@ -82,6 +82,7 @@ import { CorrelationsService } from './core/services/CorrelationsService';
 import { NewFrontendAssetsChecker } from './core/services/NewFrontendAssetsChecker';
 import { backendSrv } from './core/services/backend_srv';
 import { contextSrv } from './core/services/context_srv';
+import { initCursorBrandTheme } from './core/theme/cursorThemePreference';
 import { initEchoSrv } from './core/services/echo/init';
 import { KeybindingSrv } from './core/services/keybindingSrv';
 import { startMeasure, stopMeasure } from './core/utils/metrics';
@@ -136,6 +137,8 @@ export class GrafanaApp {
   async init() {
     try {
       await preInitTasks();
+
+      await initCursorBrandTheme();
 
       // Let iframe container know grafana has started loading
       window.parent.postMessage('GrafanaAppInit', '*');

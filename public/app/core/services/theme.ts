@@ -2,6 +2,12 @@ import { getThemeById } from '@grafana/data/internal';
 import { config, ThemeChangedEvent } from '@grafana/runtime';
 
 import { appEvents } from '../app_events';
+import { isCursorBrandThemesEnabled } from '../theme/cursorThemePreference';
+import {
+  getCursorThemePreferenceFromThemeId,
+  isCursorBrandThemeId,
+  setStoredCursorThemePreference,
+} from '../theme/cursorThemeStorage';
 import { contextSrv } from '../services/context_srv';
 
 import { PreferencesService } from './PreferencesService';
@@ -33,6 +39,10 @@ export async function changeTheme(themeId: string, runtimeOnly?: boolean) {
       }
     };
     document.head.insertBefore(newCssLink, document.head.firstChild);
+  }
+
+  if (isCursorBrandThemesEnabled() && isCursorBrandThemeId(themeId)) {
+    setStoredCursorThemePreference(getCursorThemePreferenceFromThemeId(themeId));
   }
 
   if (runtimeOnly) {

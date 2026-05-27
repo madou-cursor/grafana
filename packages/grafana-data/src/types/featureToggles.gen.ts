@@ -925,6 +925,11 @@ export interface FeatureToggles {
   */
   grafanaconThemes?: boolean;
   /**
+  * Enables Cursor brand light/dark themes, top-bar toggle, and local preference persistence
+  * @default true
+  */
+  cursorBrandThemes?: boolean;
+  /**
   * Enables the new Jira integration for contact points in cloud alert managers.
   * @default false
   */

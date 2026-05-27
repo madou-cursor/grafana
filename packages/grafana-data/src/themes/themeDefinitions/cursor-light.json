@@ -1,0 +1,50 @@
+{
+  "name": "Cursor Light",
+  "id": "cursor-light",
+  "colors": {
+    "mode": "light",
+    "text": {
+      "primary": "#26251e",
+      "secondary": "rgba(38, 37, 30, 0.6)",
+      "disabled": "rgba(38, 37, 30, 0.38)",
+      "link": "#f54e00",
+      "maxContrast": "#26251e"
+    },
+    "border": {
+      "weak": "#ebeae5",
+      "medium": "#e6e5e0",
+      "strong": "#e1e0db"
+    },
+    "primary": {
+      "main": "#f54e00"
+    },
+    "secondary": {
+      "main": "#f0efeb",
+      "text": "rgba(38, 37, 30, 0.6)",
+      "border": "#e6e5e0"
+    },
+    "background": {
+      "canvas": "#f7f7f4",
+      "primary": "#f2f1ed",
+      "secondary": "#ebeae5",
+      "elevated": "#f0efeb"
+    },
+    "action": {
+      "hover": "rgba(38, 37, 30, 0.08)",
+      "selected": "rgba(245, 78, 0, 0.12)",
+      "selectedBorder": "#f54e00",
+      "focus": "rgba(245, 78, 0, 0.16)",
+      "hoverOpacity": 0.08,
+      "disabledText": "rgba(38, 37, 30, 0.38)",
+      "disabledBackground": "#f0efeb",
+      "disabledOpacity": 0.38
+    },
+    "gradients": {
+      "brandHorizontal": "linear-gradient(270deg, #f54e00 0%, #d94400 100%)",
+      "brandVertical": "linear-gradient(0.01deg, #f54e00 0.01%, #d94400 99.99%)"
+    },
+    "contrastThreshold": 3,
+    "hoverFactor": 0.03,
+    "tonalOffset": 0.2
+  }
+}
