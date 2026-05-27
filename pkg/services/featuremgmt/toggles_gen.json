@@ -1584,6 +1584,23 @@
     },
     {
       "metadata": {
+        "name": "cursorBrandThemes",
+        "resourceVersion": "1779871421572",
+        "creationTimestamp": "2026-05-27T08:43:24Z",
+        "annotations": {
+          "grafana.app/updatedTimestamp": "2026-05-27 08:43:41.572087812 +0000 UTC"
+        }
+      },
+      "spec": {
+        "description": "Enables Cursor brand light/dark themes, top-bar toggle, and local preference persistence",
+        "stage": "preview",
+        "codeowner": "@grafana/grafana-frontend-platform",
+        "hideFromDocs": true,
+        "expression": "true"
+      }
+    },
+    {
+      "metadata": {
         "name": "dashboardAssistantPopover",
         "resourceVersion": "1773181791824",
         "creationTimestamp": "2026-03-10T22:29:51Z"

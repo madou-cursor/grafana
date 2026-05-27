@@ -11,6 +11,11 @@ export function getSelectableThemes() {
     allowedExtraThemes.push('tritanopia_light');
   }
 
+  if (config.featureToggles.cursorBrandThemes) {
+    allowedExtraThemes.push('cursor-light');
+    allowedExtraThemes.push('cursor-dark');
+  }
+
   if (config.featureToggles.grafanaconThemes) {
     allowedExtraThemes.push('desertbloom');
     allowedExtraThemes.push('gildedgrove');

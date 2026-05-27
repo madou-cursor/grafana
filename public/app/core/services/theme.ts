@@ -2,9 +2,15 @@ import { getThemeById } from '@grafana/data/internal';
 import { config, ThemeChangedEvent } from '@grafana/runtime';
 
 import { appEvents } from '../app_events';
-import { contextSrv } from '../services/context_srv';
+import { isCursorBrandThemesEnabled } from '../theme/cursorThemePreference';
+import {
+  getCursorThemePreferenceFromThemeId,
+  isCursorBrandThemeId,
+  setStoredCursorThemePreference,
+} from '../theme/cursorThemeStorage';
 
 import { PreferencesService } from './PreferencesService';
+import { contextSrv } from './context_srv';
 
 export async function changeTheme(themeId: string, runtimeOnly?: boolean) {
   const oldTheme = config.theme2;
@@ -37,6 +43,10 @@ export async function changeTheme(themeId: string, runtimeOnly?: boolean) {
 
   if (runtimeOnly) {
     return;
+  }
+
+  if (isCursorBrandThemesEnabled() && isCursorBrandThemeId(themeId)) {
+    setStoredCursorThemePreference(getCursorThemePreferenceFromThemeId(themeId));
   }
 
   if (!contextSrv.isSignedIn) {

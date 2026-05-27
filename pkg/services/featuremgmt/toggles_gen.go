@@ -535,6 +535,10 @@ const (
 	// Enables the temporary themes for GrafanaCon
 	FlagGrafanaconThemes = "grafanaconThemes"
 
+	// FlagCursorBrandThemes
+	// Enables Cursor brand light/dark themes, top-bar toggle, and local preference persistence
+	FlagCursorBrandThemes = "cursorBrandThemes"
+
 	// FlagAlertingUseNewSimplifiedRoutingHashAlgorithm
 	FlagAlertingUseNewSimplifiedRoutingHashAlgorithm = "alertingUseNewSimplifiedRoutingHashAlgorithm"
 
