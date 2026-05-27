@@ -8,9 +8,9 @@ import {
   isCursorBrandThemeId,
   setStoredCursorThemePreference,
 } from '../theme/cursorThemeStorage';
-import { contextSrv } from '../services/context_srv';
 
 import { PreferencesService } from './PreferencesService';
+import { contextSrv } from './context_srv';
 
 export async function changeTheme(themeId: string, runtimeOnly?: boolean) {
   const oldTheme = config.theme2;
@@ -41,12 +41,12 @@ export async function changeTheme(themeId: string, runtimeOnly?: boolean) {
     document.head.insertBefore(newCssLink, document.head.firstChild);
   }
 
-  if (isCursorBrandThemesEnabled() && isCursorBrandThemeId(themeId)) {
-    setStoredCursorThemePreference(getCursorThemePreferenceFromThemeId(themeId));
-  }
-
   if (runtimeOnly) {
     return;
+  }
+
+  if (isCursorBrandThemesEnabled() && isCursorBrandThemeId(themeId)) {
+    setStoredCursorThemePreference(getCursorThemePreferenceFromThemeId(themeId));
   }
 
   if (!contextSrv.isSignedIn) {
