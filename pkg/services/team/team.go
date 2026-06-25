@@ -26,6 +26,8 @@ type Service interface {
 	RegisterDelete(query string)
 }
 
+// UIDToIDHandler returns a resolver that converts a team UID to its numeric ID.
+// Empty values and values that are already numeric IDs are returned unchanged.
 func UIDToIDHandler(teamService Service) func(ctx context.Context, orgID int64, resourceID string) (string, error) {
 	return func(ctx context.Context, orgID int64, teamIDorUID string) (string, error) {
 		// if teamIDorUID is empty or is an integer, we assume it's a team ID, and we don't need to resolve it
@@ -42,6 +44,8 @@ func UIDToIDHandler(teamService Service) func(ctx context.Context, orgID int64, 
 	}
 }
 
+// MiddlewareTeamUIDResolver is HTTP middleware that resolves a team route parameter from UID to ID.
+// When a UID is provided, it is stored in the request context for downstream handlers via TeamUIDFrom.
 func MiddlewareTeamUIDResolver(teamService Service, paramName string) web.Handler {
 	handler := UIDToIDHandler(teamService)
 
@@ -66,6 +70,7 @@ func MiddlewareTeamUIDResolver(teamService Service, paramName string) web.Handle
 	}
 }
 
+// TeamUIDFrom returns the team UID stored in ctx by MiddlewareTeamUIDResolver.
 func TeamUIDFrom(ctx context.Context) (string, bool) {
 	uid, ok := ctx.Value(TeamUIDCtxKey{}).(string)
 	return uid, ok && uid != ""
